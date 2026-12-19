@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceso Administrador · Separa tu cancha</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body data-p="admin">
+<main class="wrap" style="padding-top:40px;padding-bottom:70px">
+
+  <!-- ACCESO / REGISTRO PARA DUEÑOS Y ADMINISTRADORES -->
+  <section id="login-admin" class="login-box" aria-labelledby="login-titulo">
+    <div class="badge-pill" style="margin-bottom:4px;align-self:flex-start">Dueños y administradores</div>
+    <h1 id="login-titulo" style="font-size:1.75rem;letter-spacing:-.03em">Portal de gestión</h1>
+    <p class="meta">Cada cuenta administra únicamente sus propias canchas, horarios y reservas.</p>
+
+    <div class="pills" style="margin:6px 0 10px">
+      <button type="button" class="pill" id="tab-ir-login" aria-pressed="true">Iniciar sesión</button>
+      <button type="button" class="pill" id="tab-ir-registro" aria-pressed="false">Crear cuenta</button>
+    </div>
+
+    <!-- FORMULARIO INICIAR SESIÓN -->
+    <form id="form-login" style="display:flex;flex-direction:column;gap:12px" novalidate>
+      <label>Correo de administrador
+        <input type="email" id="adm-user" autocomplete="username" placeholder="Ej. dueno@micancha.pe">
+      </label>
+      <label>Contraseña
+        <input type="password" id="adm-pass" autocomplete="current-password" placeholder="••••••••••">
+      </label>
+      <button type="submit" class="btn full">Entrar al panel</button>
+      <div id="login-msg" role="status"></div>
+    </form>
+
+    <!-- FORMULARIO CREAR CUENTA -->
+    <form id="form-registro" style="display:none;flex-direction:column;gap:12px" novalidate>
+      <label>Tu nombre o nombre del complejo
+        <input type="text" id="reg-nombre" autocomplete="name" placeholder="Ej. Carlos Mendoza / Complejo Norte">
+      </label>
+      <label>Correo electrónico
+        <input type="email" id="reg-correo" autocomplete="email" placeholder="Ej. dueno@micancha.pe">
+      </label>
+      <label>Contraseña (mínimo 6 caracteres)
+        <input type="password" id="reg-pass" autocomplete="new-password" placeholder="Crea una contraseña segura">
+      </label>
+      <button type="submit" class="btn full">Crear mi cuenta y entrar</button>
+      <div id="registro-msg" role="status"></div>
+    </form>
+  </section>
+
+  <!-- PANEL PROTEGIDO (VISIBLE TRAS INICIAR SESIÓN) -->
+  <section id="panel-admin" hidden>
+    <div class="admin-top">
+      <div>
+        <h1 style="font-size:2.2rem;letter-spacing:-.03em">Panel de administrador</h1>
+        <p class="sub" id="adm-sesion-txt">Sesión activa</p>
+      </div>
+      <button type="button" class="btn sm sec" id="btn-logout">Cerrar sesión</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b id="k-pend">0</b><span>Solicitudes pendientes</span></div>
+      <div class="kpi"><b id="k-conf">0</b><span>Reservas confirmadas</span></div>
+      <div class="kpi"><b id="k-hoy">0</b><span>Partidos confirmados hoy</span></div>
+      <div class="kpi"><b id="k-ing">S/ 0</b><span>Ingresos confirmados</span></div>
+    </div>
+
+    <!-- MENÚ DE ACCIONES POR VENTANA / PESTAÑA -->
+    <div class="pills" id="admin-tabs" style="margin-bottom:20px">
+      <button type="button" class="pill" data-sec="canchas" aria-pressed="true">Mis canchas y perfil</button>
+      <button type="button" class="pill" data-sec="reservas" aria-pressed="false">Reservas</button>
+      <button type="button" class="pill" data-sec="bloqueos" aria-pressed="false">Bloquear horarios</button>
+      <button type="button" class="pill" data-sec="avisos" aria-pressed="false">Avisos</button>
+    </div>
+
+    <!-- SECCIÓN ADMIN 1: MIS CANCHAS Y PERFIL -->
+    <div id="sec-admin-canchas" class="bloque" style="margin-top:0">
+      <h3 id="form-cancha-titulo">Crear cancha y perfil</h3>
+      <form id="form-cancha" style="display:flex;flex-direction:column;gap:14px">
+        <input type="hidden" id="c-id">
+        <div class="dos">
+          <label>Nombre de la cancha
+            <input type="text" id="c-nombre" required placeholder="Ej. Cancha La Esquina">
+          </label>
+          <label>Tipo de cancha
+            <select id="c-tipo">
+              <option value="Fútbol 5">Fútbol 5</option>
+              <option value="Fútbol 7">Fútbol 7</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="dos">
+          <label>Zona / Sector
+            <input type="text" id="c-zona" required placeholder="Ej. Centro, Bellavista, Norte">
+          </label>
+          <label>Dirección exacta
+            <input type="text" id="c-dir" placeholder="Ej. Av. Principal 240">
+          </label>
+        </div>
+
+       <div class="dos">
+          <label>Precio por hora (S/)
+            <input type="number" id="c-precio" min="1" step="1" required placeholder="Ej. 70">
+          </label>
+          <label>Logo o foto de la cancha (desde tu dispositivo)
+            <input type="file" id="c-logo-archivo" accept="image/*">
+            <input type="hidden" id="c-logo">
+            <small id="c-logo-estado" style="display:block;margin-top:4px;opacity:.8"></small>
+            <img id="c-logo-preview" alt="Vista previa del logo" style="display:none;max-width:120px;max-height:80px;margin-top:8px;border-radius:8px;object-fit:cover">
+          </label>
+        </div>
+        <div class="dos">
+          <label>QR de pago de la cancha (Yape / Plin)
+            <input type="file" id="c-qr-archivo" accept="image/*">
+            <input type="hidden" id="c-qr">
+            <small id="c-qr-estado" style="display:block;margin-top:4px;opacity:.8"></small>
+            <img id="c-qr-preview" alt="Vista previa del QR" style="display:none;max-width:120px;max-height:120px;margin-top:8px;border-radius:8px;object-fit:contain;background:#fff;padding:4px">
+          </label>
+          <label>Monto de adelanto sugerido/fijo (S/)
+            <input type="number" id="c-adelanto" min="0" step="1" value="20" placeholder="Ej. 20">
+          </label>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:14px">
+          <label style="display:flex;align-items:center;gap:6px">
+            <input type="checkbox" id="c-pago-total" checked> Pago total para confirmar
+          </label>
+          <label style="display:flex;align-items:center;gap:6px">
+            <input type="checkbox" id="c-pago-adelanto" checked> Pago de adelanto
+          </label>
+          <label style="display:flex;align-items:center;gap:6px">
+            <input type="checkbox" id="c-pago-despues" checked> Pago después del juego
+          </label>
+        </div>
+
+        <div class="dos">
+          <label>Hora de inicio (0 a 23)
+            <input type="number" id="c-hini" min="0" max="23" value="8" required>
+          </label>
+          <label>Hora de cierre (1 a 24)
+            <input type="number" id="c-hfin" min="1" max="24" value="23" required>
+          </label>
+        </div>
+
+        <label>Características (separadas por coma)
+          <input type="text" id="c-caract" placeholder="Ej. Grass sintético FIFA, Iluminación LED, Vestuarios, Estacionamiento">
+        </label>
+
+        <label>Detalles y especificaciones de la cancha
+          <textarea id="c-desc" rows="3" placeholder="Describe medidas, tipo de grass, reglas o beneficios para los jugadores..."></textarea>
+        </label>
+
+        <div class="acc">
+          <button type="submit" class="btn sm" id="btn-guardar-cancha">Guardar cancha</button>
+          <button type="button" class="btn sm sec" id="btn-limpiar-cancha">Nueva / Limpiar</button>
+        </div>
+        <div id="c-msg" role="status"></div>
+      </form>
+
+      <div style="margin-top:26px">
+        <h3 style="margin-bottom:12px">Canchas registradas en tu cuenta</h3>
+        <div id="lista-mis-canchas" class="grid"></div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN ADMIN 2: RESERVAS -->
+    <div id="sec-admin-reservas" class="bloque" style="margin-top:0" hidden>
+      <h3>Reservas recibidas</h3>
+      <div class="pills" id="pills"></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Código</th><th>Cancha</th><th>Fecha y hora</th><th>Jugador</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="tabla"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECCIÓN ADMIN 3: BLOQUEAR HORARIOS (SOLO SUS PROPIAS CANCHAS) -->
+    <div id="sec-admin-bloqueos" class="bloque" style="margin-top:0" hidden>
+      <h3>Bloquear horario de mis canchas</h3>
+      <label>Mi cancha<select id="b-cancha"></select></label>
+      <div class="dos">
+        <label>Fecha<input type="date" id="b-fecha"></label>
+        <label>Hora<select id="b-hora"></select></label>
+      </div>
+      <button type="button" class="btn sm" id="b-btn" style="align-self:flex-start;margin-top:10px">Bloquear horario</button>
+      <div id="b-msg" role="status"></div>
+      <ul class="lista-b" id="lista-b" style="margin-top:14px"></ul>
+    </div>
+
+    <!-- SECCIÓN ADMIN 4: AVISOS -->
+    <div id="sec-admin-avisos" class="bloque" style="margin-top:0" hidden>
+      <h3>Aviso para los jugadores</h3>
+      <label>Mensaje<input id="a-txt" maxlength="120" placeholder="Ej. Mañana cerramos a las 8 p. m."></label>
+      <div class="acc" style="margin-top:12px">
+        <button type="button" class="btn sm" id="a-btn">Publicar aviso</button>
+        <button type="button" class="btn sm sec" id="a-quitar">Quitar aviso actual</button>
+      </div>
+      <div id="a-msg" role="status"></div>
+    </div>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

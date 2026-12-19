@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separa tu cancha · Reserva canchas de fútbol en Sullana</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body data-p="inicio">
+<main>
+
+  <!-- VISTA 1: INICIO -->
+  <section id="vista-inicio" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge-pill">Reserva directa sin registro para jugadores</div>
+        <h1>Tu pichanga lista en <em>un toque</em></h1>
+        <p class="lead">Busca canchas disponibles por día, zona o tipo, revisa horarios libres al instante y envía tu reserva sin crear cuenta.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn" id="ir-canchas">Ver canchas disponibles</button>
+          <button type="button" class="btn sec" id="ir-como">Cómo funciona</button>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <aside class="sim-card" aria-label="Vista rápida de disponibilidad">
+        <div class="sim-top">
+          <small>Disponibilidad de hoy</small>
+          <button type="button" class="btn sm sec" id="btn-rotar">Cambiar cancha</button>
+        </div>
+        <div class="sim-cancha" id="sim-titulo">Sin canchas aún</div>
+        <div class="sim-meta" id="sim-meta">Crea una cancha desde Cuenta Admin</div>
+        <div class="sim-horas" id="sim-horas"></div>
+        <a class="btn full" id="sim-reservar" href="reserva.html">Ir a reservar</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VISTA 2: CANCHAS -->
+  <section id="vista-canchas" class="seccion" hidden>
+    <div class="wrap">
+      <div class="cab">
+        <div>
+          <h2>Menú de canchas</h2>
+          <p class="sub" id="conteo">Cargando canchas...</p>
+        </div>
+        <button type="button" class="btn sm sec" id="btn-volver-inicio">Volver al inicio</button>
+      </div>
+
+      <div class="menu-explorar" role="tablist" aria-label="Modo de vista">
+        <button type="button" class="m-tab" data-modo="todas" aria-selected="true">Todas las canchas</button>
+        <button type="button" class="m-tab" data-modo="zonas" aria-selected="false">Por zonas</button>
+        <button type="button" class="m-tab" data-modo="lista" aria-selected="false">Vista lista</button>
+      </div>
+
+      <div class="pills" id="zona-rapida" style="display:none"></div>
+
+      <div class="filtros-barra">
+        <label>Buscar por nombre o detalle
+          <input type="search" id="f-texto" placeholder="Ej. grass, techada, estacionamiento">
+        </label>
+        <label>Día
+          <select id="f-dia"></select>
+        </label>
+        <label>Zona
+          <select id="f-zona"></select>
+        </label>
+        <label>Tipo
+          <select id="f-tipo">
+            <option value="">Todos</option>
+            <option value="Fútbol 5">Fútbol 5</option>
+            <option value="Fútbol 7">Fútbol 7</option>
+          </select>
+        </label>
+        <label>Precio máx. (S/)
+          <input type="number" id="f-precio" min="10" step="5" placeholder="Ej. 80">
+        </label>
+      </div>
+
+      <div class="grid" id="lista"></div>
+    </div>
+  </section>
+
+  <!-- VISTA 3: CÓMO FUNCIONA -->
+  <section id="vista-como" class="seccion alt" hidden>
+    <div class="wrap">
+      <div class="cab">
+        <div>
+          <h2>Cómo funciona</h2>
+          <p class="sub">Reserva sin trámites en tres pasos simples.</p>
+        </div>
+        <button type="button" class="btn sm sec" id="btn-volver-inicio-2">Volver al inicio</button>
+      </div>
+
+      <div class="pasos">
+        <article class="paso">
+          <i>1</i>
+          <h3>Elige cancha y horario</h3>
+          <p>Filtra por día, zona, tipo de fútbol o precio y mira qué horas están libres.</p>
+        </article>
+        <article class="paso">
+          <i>2</i>
+          <h3>Envía tu solicitud</h3>
+          <p>Completa tu nombre y celular sin crear cuenta y recibe tu código de reserva al instante.</p>
+        </article>
+        <article class="paso">
+          <i>3</i>
+          <h3>Juega tu partido</h3>
+          <p>El dueño o administrador confirma el turno y tu equipo queda listo para jugar.</p>
+        </article>
+      </div>
+
+      <div class="cta">
+        <div>
+          <h3>¿Administras canchas de fútbol?</h3>
+          <p class="sub">Crea tu cuenta para gestionar tus propias canchas, horarios y reservas.</p>
+        </div>
+        <a class="btn" href="admin.html">Ir a Cuenta Admin</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

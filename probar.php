@@ -1,0 +1,1 @@
+<?php require_once "app.php"; echo "¡Conexión exitosa con la base de datos!"; ?>

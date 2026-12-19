@@ -1,0 +1,25 @@
+{
+  "name": "Separa tu cancha",
+  "short_name": "SeparaCancha",
+  "description": "Reserva canchas deportivas y gestiona horarios al instante.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050706",
+  "theme_color": "#050706",
+  "icons": [
+    {
+      "src": "logo-cancha.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo-cancha.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

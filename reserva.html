@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservar cancha · Separa tu cancha</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body data-p="reserva">
+<main class="wrap">
+  <div id="app">
+    <section id="contenido">
+      <a class="volver" href="index.html#sec-canchas">‹ Volver al menú de canchas</a>
+      <div class="res-grid">
+        <div>
+          <div id="info"></div>
+          <form id="form" novalidate>
+            <div class="bloque">
+              <h3>1. Elige el día</h3>
+              <div class="dias" id="dias"></div>
+            </div>
+            <div class="bloque">
+              <h3>2. Elige la hora <span>Cada turno dura 1 hora</span></h3>
+              <div class="horas" id="horas"></div>
+              <div class="leyenda"><span><i></i>Libre</span><span><i class="o"></i>Ocupado</span></div>
+            </div>
+            <div class="bloque">
+              <h3>3. Tus datos (sin necesidad de cuenta)</h3>
+              <div class="dos">
+                <label>Nombre completo<input id="nombre" autocomplete="name" placeholder="Ej. Carlos Rojas"></label>
+                <label>Celular<input id="cel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="9XXXXXXXX" maxlength="9"></label>
+              </div>
+              <label style="margin-top:14px">Nota para el administrador (opcional)<input id="nota" maxlength="100" placeholder="Ej. Somos 14 jugadores"></label>
+            </div>
+
+            <div class="bloque" id="bloque-pago-reserva">
+              <h3>4. Modalidad de pago</h3>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <label style="display:flex;align-items:center;gap:8px">
+                  <input type="radio" name="modalidad_pago" value="total" checked>
+                  <span>Pago total para confirmar reserva</span>
+                </label>
+                <label style="display:flex;align-items:center;gap:8px">
+                  <input type="radio" name="modalidad_pago" value="adelanto">
+                  <span>Pago de adelanto para reservar</span>
+                </label>
+                <label style="display:flex;align-items:center;gap:8px">
+                  <input type="radio" name="modalidad_pago" value="despues">
+                  <span>Pago después del juego</span>
+                </label>
+              </div>
+
+              <div id="panel-qr-comprobante" style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+                <p id="texto-monto-pago" style="margin:0;font-size:.95rem"></p>
+                <img id="img-qr-cancha" alt="QR de pago de la cancha" style="display:none;max-width:180px;border-radius:10px;background:#fff;padding:6px">
+                <label>Sube la captura de tu pago (Yape / Plin / transferencia)
+                  <input type="file" id="input-comprobante-archivo" accept="image/*">
+                </label>
+                <input type="hidden" id="comprobante-url">
+                <small id="estado-comprobante" style="opacity:.85"></small>
+              </div>
+            </div>
+
+            <div id="msg" role="status"></div>
+            <button class="btn" id="enviar" type="submit" style="margin-top:18px" disabled>Enviar solicitud de reserva</button>
+          </form>
+        </div>
+        <aside class="bloque sticky">
+          <h3>Resumen de tu reserva</h3>
+          <div id="resumen"></div>
+          <p class="meta">No necesitas cuenta para reservar. Tu solicitud queda pendiente hasta que el administrador la confirme.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="exito" class="exito" hidden></section>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
